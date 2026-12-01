@@ -51,6 +51,8 @@ subtracted.]** [One sentence with numbers.]
 
 ## How to Run it
 
+NOTE: It is recommended that you clone this repository on your local machine before you begin.
+
 ### Prerequisites
 
 - Python 3.11 or 3.12 (recommended)
