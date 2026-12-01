@@ -1,86 +1,153 @@
-# GinyuForce2
-Welcome to the repository for the Fall 2026 MATH344L project
-## Projec Instructions 
-We have chosen the following instructions:
+![Logo](figures/MovieForceLogo.png)
 
-**Recommendation System**
+# Predicting Movie Ratings with Low-Rank Matrices - MovieForce
+**Insert Hero Figure here**
 
-Construct a basic recommendation system for items like movies, music, books, or games and represent the users' ratings or preferences in the form of a matrix, then investigate how linear algebra—specifically low-rank matrix approximations—can be applied in order to identify patterns and predict the missing ratings.
+**insert main findings here**
 
-Build and test your system using Python, working with either a real dataset or one that your group has created which is interesting enough.
+## The Question 
 
-Possible questions: Can you predict what a user will like by referring to the preferences of other users.
+In our project, we sought to answer the question "Can you predict what someone will like from what everyone else likes?"  
 
-## Brainstorming (WIP)
-So far, there is a json file with users and their ratings for specific movies. Notice, that per each individual, not every movie in the database has a ranking. A good next step is to be able to approximate rankings for movies per user. 
-### How might we produce ranking approximations: 
-+ Scale up our json file to an sql database that holds more data fields (SQLite would suffice here) :
-  + For example, we could have two tables. One for users and one for movies.
-  + Each user would have a specific json object for thier preferences
-  + The movies table would hold additional fields such as ID, Genre, Sub-Genre, Release Date, Original Language, Keywords, Description, etc..
-    + More data fields theoreticall make it easier to reccomend movies to users
-  + We would then produce matrix approximations to fill in the gaps for movies that users did not rate themselves
-### Presentation 
-I propose a simple Python interface using FastAPI(backend) and React(Frontend) that has a login and create account page that shows the user their ratings, approximates (i.e. what they might like or their possible ratings). We could display movie posters and descriptions when the user clicks on it. This can be achieved by filling our database with requests to the **OMDB API** which contains a database of movies which can give us the fields we need, and poster images. 
-### Difficulties
-Matrix approximation because it is the only thing in this project that either of us has no experience. 
-### Computation
-take reccomendations from a large dataset with a large number of users. Using, SVD, compute a reccomendation matrix which has the smallest number of elements which can be used to reccomend movies. The algorithm runs off of this smaller matrix instead of the larger source dataset.
+## The Idea 
 
-### 10/21 Proposed solution
+Within our procedure we used an iterative form of SVD using the SciPy Python library (scipy.sparse.linalg.svds). In essence, this function breaks our larger matrix down into three dense matrices which represent how strongly users relate to the hidden patterns, the importance of each of the hidden patterns, and how each movie relates to these hidden patterns. These hidden patterns are more formally referred to as latent factors; SVD does not explicitly state what these are, however, we know that they have effects on user preferences or movie popularity. From our earlier research, we discovered that five hidden factors produced the best RSME value. 
 
-After doing a bit of searching online, I found the SciPy Sparse SVD (scipy.sparse.linalg.svds). Essentially this would break down our large table into 3 smaller dense matrices. These three matrices have difference approximations (i.e. they sort our data via different things). Multiplying this matrix back together would then give us a matrix which has all of the movies filled with ratings, hence 'reccomending' users movies based on the ratings they have not rated.
+After SVD has been performed and we receive our three matrices, we can multiply them again to get an approximation of our matrix. It is important to note that this will contain approximations for both the predicted and the user provided ratings.
 
-We have a basic table, it may be smart to add a column or some functionality that tracks the movies, the user has actually rated so we don't reccomend the wrong movies. Perhaps an override feature would be useful so that the user can go back and edit their movie ratings. 
+Next, we begin the iterative process, resetting the ratings provided by the users to their original values, and replacing the ratings which were empty with their approximated values. This process is repeated 5 times. The last step in the process is to add back the baseline matrix to the residual matrix we received from the iterative SVD process. The baseline was comprised of adding the global average, the user's rating bias, and the movie's rating bias. We subtract the baseline from the original ratings before beginning the process.
 
-## Citations and Acknowledgements
-**Data Acknowledgement:** This project uses the MovieLens 100K dataset as a baseline for movie ratings, collected and maintained by the GroupLens Research Group at the University of Minnesota. Neither GroupLens nor the University of Minnesota endorses this project.
+Finally, we store the predictions and later inject them into our original database to be shown alongside the user's submitted ratings.  
 
-Dataset comes from MovieLens 100k
-https://grouplens.org/datasets/movielens/100k/
+### About the implementation  
 
-## Setup (one time)
+Computationally, we used an SQLite database which at its base is a copy of the MovieLens database. This was intentional to provide enough ratings to perform the svd. Users of the MovieForce application will have the functionality to create new profiles and provide ratings for themselves.  
 
-Requires Python 3 and Node.js LTS (https://nodejs.org).
+This SQLite database, in addition to having tables for movies, users, and predictions later, includes tables for posters and genres. This posters were gathered from a GitHub repository, created by user 'babu-thomas', providing the poster links for each movie within the MovieLens database; **do note that all links are not valid, so some posters may not load on the frontend interface**. The genres table was later extracted from the MovieLens database and added back to our SQLite database. 
+ 
+The SQLite database is also connected to a REST API built using the Flask framework. This API fetches records from within our database so that they may be displayed properly on the frontend. The advantage of an API is that one does not have to constantly read and write to the database directly.  
+
+Lastly, using the React and Vite frameworks, we created a frontend interface which allows the signed-in user to rate movies using a 5-star system and view their recommendations. It also allows for basic genre sorting and a search feature.  
+
+One may notice that the predicted ratings are sorted from the highest to lowest values as well as them being decimals; this was made intentional as rounding could produce discrepancies in the data (i.e. a 3.5 would improperly be rounded to a 4, reducing accuracy).  
+
+## Results
+
+**Fill this in after the hero figure was created. I have left the instructors example:**
+
+```text
+1. **[Low rank beats averages, but only with the baseline
+subtracted.]** [One sentence with numbers.]
+![Test error against k](figures/rmse_vs_k.png)
+2. **[What it learned.]** [Your Milestone 4 finding.]
+```
+
+## Limitations
+
++ **Lower Ratings can Ressult in Less Accurate Recommendations -** Users who have lower amounts of ratings can recieve less accurate predictions
++ **Computationally Expensive -** Our methodology requires the user to re-run the iterative SVD each time the ratings have been updated to get the most up-to-date recommendations. This is expensive because the process is ran on the entire database; it will continue to become more expensive as the amount of users and ratings increase. 
++ **Database Size -** The database is already large, containg over 1 million ratings. Its size will only contiue to increase as the number of ratings and users increase
++ **Prediction Limitations -** We only predict based on user ratings. Perhaps there are other characteristics of movies we could've taken into account for predictions. 
+
+## How to Run it
+
+### Prerequisites
+
+- Python 3.11 or 3.12 (recommended)
+- Node.js LTS (https://nodejs.org)
+- npm (included with Node.js)
+- Git
+
+### Install Dependencies
+
+Run the following commands from the repository root.
+
+#### Windows (PowerShell)
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install -r src/backend/requirements.txt
-pip install scipy numpy pandas
+python -m pip install -r src/backend/requirements.txt
 cd src/frontend
 npm install
 ```
-## Run the app
 
-Use two terminals.
+#### macOS/Linux
 
-**Terminal 1: backend** (from the repo root, venv active)
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r src/backend/requirements.txt
+cd src/frontend
+npm install
+```
+### Run the Application
+
+Use two separate terminals, starting from the repository
+root in each terminal.
+
+#### Terminal 1: Backend
+
+Windows:
 
 ```powershell
+.venv\Scripts\Activate.ps1
 python src/backend/app.py
 ```
 
-**Terminal 2: frontend**
+macOS/Linux:
 
-```powershell
+```bash
+source .venv/bin/activate
+python3 src/backend/app.py
+```
+
+The Flask backend runs here and can be checked by the following link:
+
+http://localhost:5001
+
+#### Terminal 2: Frontend
+
+```bash
 cd src/frontend
 npm run dev
 ```
 
-Open http://localhost:5173.
+Open the URL displayed in the terminal, typically:
 
-## Logging in
+http://localhost:5173
 
-- Existing users: get a username from http://127.0.0.1:5001/api/users?limit=5
-- New users: click "Create account", then rate 10 movies.
+Both terminals must remain running while using the
+application.
 
-## Regenerating predictions
+### Regenerating Predictions 
 
-Run after new ratings are added (stop the backend first):
+Run this after new ratings are added (stop the backend first and ensure that you are in the Pythoin virtual enviornment):
+
+macOS/Linux:
+
+```bash
+python3 src/build_svd_predictions.py --db src/backend/movielens.db --output svd_predictions.npz
+python3 src/import_svd_predictions.py --db src/backend/movielens.db --npz svd_predictions.npz
+```
+
+Windows:
 
 ```powershell
-cd src
-python build_svd_predictions.py
-python import_svd_predictions.py
+python src/build_svd_predictions.py --db src/backend/movielens.db --output svd_predictions.npz
+python src/import_svd_predictions.py --db src/backend/movielens.db --npz svd_predictions.npz
 ```
+
+## Data and references
+
+- MovieLens 100K, GroupLens Research (https://grouplens.org/datasets/movielens/100k/). Not included here, as required by its license.
+- MovieLens 100k Posers, babu-thomas (https://github.com/babu-thomas/movielens-posters)
+- F. M. Harper and J. A. Konstan (2015), The MovieLens Datasets: History and Context, ACM TiiS 5(4).
+- C. Eckart and G. Young (1936), The approximation of one matrix by another of lower rank, Psychometrika 1, 211-218.
+
+## Use of AI tools
+
+Generative AI was used to aid group members in the creation of the MovieForce project. AI was not used in the Notebooks as they were provided by the professor and students were only tasked with adding comments explaining them. 
+
+## About
+Michael Mercer and Julius Parker, MATH 344L, University of South Carolina, Fall 2026.
