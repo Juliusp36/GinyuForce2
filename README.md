@@ -141,7 +141,7 @@ python src/import_svd_predictions.py --db src/backend/movielens.db --npz svd_pre
 ## Data and references
 
 - MovieLens 100K, GroupLens Research (https://grouplens.org/datasets/movielens/100k/). Not included here, as required by its license.
-- MovieLens 100k Posers, babu-thomas (https://github.com/babu-thomas/movielens-posters)
+- MovieLens 100k Posters, babu-thomas (https://github.com/babu-thomas/movielens-posters)
 - F. M. Harper and J. A. Konstan (2015), The MovieLens Datasets: History and Context, ACM TiiS 5(4).
 - C. Eckart and G. Young (1936), The approximation of one matrix by another of lower rank, Psychometrika 1, 211-218.
 
