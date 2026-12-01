@@ -81,6 +81,41 @@ python3 -m pip install -r src/backend/requirements.txt
 cd src/frontend
 npm install
 ```
+
+### Obtain a Copy of the Database (Optional)
+
+First, you must download a copy of the MovieLens 100k dataset and place it into the 'src' folder. Do not extract the zip file.
+
+Below is the list of commands one must run to receive a fresh copy of the database with the initial predicted ratings 
+
+#### Windows (PowerShell)
+
+Run the following commands from the repository root
+with the virtual environment activated.
+
+```powershell
+cd src/backend
+python create_database.py
+python import_movie_genres.py
+cd ..
+python build_svd_predictions.py
+python import_svd_predictions.py
+```
+
+#### macOS/Linux
+
+Run the following commands from the repository root
+with the virtual environment activated.
+
+```bash
+cd src/backend
+python3 create_database.py
+python3 import_movie_genres.py
+cd ..
+python3 build_svd_predictions.py
+python3 import_svd_predictions.py
+```
+
 ### Run the Application
 
 Use two separate terminals, starting from the repository
