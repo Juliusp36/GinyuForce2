@@ -147,7 +147,7 @@ python src/import_svd_predictions.py --db src/backend/movielens.db --npz svd_pre
 
 ## Use of AI tools
 
-Generative AI was used to aid group members in the creation of the MovieForce project. AI was not used in the Notebooks as they were provided by the professor and students were only tasked with adding comments explaining them. 
+Generative AI was used to aid group members in the creation of the MovieForce project. ChatGPT was used for the backend trained off of previous code created by Julius Parker involving backend development. Claude was used in frontend which was created by Michael Mercer. AI was not used in the Notebooks as they were provided by the professor and students were only tasked with adding comments explaining them. The methodologies and decisions on project procedures remain original, created by the group members.
 
 ## About
 Michael Mercer and Julius Parker, MATH 344L, University of South Carolina, Fall 2026.
