@@ -33,14 +33,11 @@ One may notice that the predicted ratings are sorted from the highest to lowest 
 
 ## Results
 
-**Fill this in after the hero figure was created. I have left the instructors example:**
-
-```text
 1. **[Low rank beats averages, but only with the baseline
-subtracted.]** [One sentence with numbers.]
+subtracted.]** On validation data, running the SVD on the raw ratings gave an RMSE of 0.9934, worse than the user + movie effects baseline (0.9731), but subtracting that baseline first lowered it to 0.9492; the final iterative SVD reached a test RMSE of 0.9286 with just 2 factors, compared with 0.9545 for the baseline.
 ![Test error against k](figures/rmse_vs_k.png)
-2. **[What it learned.]** [Your Milestone 4 finding.]
-```
+2. **[What it learned.]** Without being told any genres, the SVD found a "sci-fi and adventure vs. romance and family comedy" factor, and from just 10 of my ratings it moved Star Trek: The Wrath of Khan up by 0.17 and Liar Liar down by 0.21.
+
 
 ## Limitations
 
@@ -48,6 +45,10 @@ subtracted.]** [One sentence with numbers.]
 + **Computationally Expensive -** Our methodology requires the user to re-run the iterative SVD each time the ratings have been updated to get the most up-to-date recommendations. This is expensive because the process is ran on the entire database; it will continue to become more expensive as the amount of users and ratings increase. 
 + **Database Size -** The database is already large, containg over 1 million ratings. Its size will only contiue to increase as the number of ratings and users increase
 + **Prediction Limitations -** We only predict based on user ratings. Perhaps there are other characteristics of movies we could've taken into account for predictions. 
+## How to Run it (Notebook specific)
+Open any notebook in `notebooks/`, click "Open in Colab", then
+Runtime -> Run all. Each notebook downloads the data itself.
+Our functions are in `src/evaluate.py` and `src/models.py`.
 
 ## How to Run it
 
