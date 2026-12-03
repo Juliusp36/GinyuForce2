@@ -39,6 +39,8 @@ One may notice that the predicted ratings are sorted from the highest to lowest 
 subtracted.]** On validation data, running the SVD on the raw ratings gave an RMSE of 0.9934, worse than the user + movie effects baseline (0.9731), but subtracting that baseline first lowered it to 0.9492; the final iterative SVD reached a test RMSE of 0.9286 with just 2 factors, compared with 0.9545 for the baseline.
 ![Test error against k](figures/rmse_vs_k.png.png)
 2. **[What it learned.]** Without being told any genres, the SVD found a "sci-fi and adventure vs. romance and family comedy" factor, and from just 10 of my ratings it moved Star Trek: The Wrath of Khan up by 0.17 and Liar Liar down by 0.21.
+3. Results (MovieForce App)
+We used SciPy's iterative truncated SVD with K = 5 latent factors (K is the number of hidden factors the model learns) and n = 5 iterations. On the held-out test set, the model achieved an RMSE of 0.9321 on the 0.5–5 star scale, so its predicted ratings were off by a little under one star on average.
 
 
 ## Limitations
