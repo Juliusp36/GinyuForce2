@@ -1,7 +1,7 @@
 ![Logo](figures/MovieForceLogo.png)
 
 # Predicting Movie Ratings with Low-Rank Matrices - MovieForce
-**Insert Hero Figure here**
+![Hero](figures/Hero.png)
 
 **insert main findings here**
 
@@ -35,7 +35,7 @@ One may notice that the predicted ratings are sorted from the highest to lowest 
 
 1. **[Low rank beats averages, but only with the baseline
 subtracted.]** On validation data, running the SVD on the raw ratings gave an RMSE of 0.9934, worse than the user + movie effects baseline (0.9731), but subtracting that baseline first lowered it to 0.9492; the final iterative SVD reached a test RMSE of 0.9286 with just 2 factors, compared with 0.9545 for the baseline.
-![Test error against k](figures/rmse_vs_k.png)
+![Test error against k](figures/rmse_vs_k.png.png)
 2. **[What it learned.]** Without being told any genres, the SVD found a "sci-fi and adventure vs. romance and family comedy" factor, and from just 10 of my ratings it moved Star Trek: The Wrath of Khan up by 0.17 and Liar Liar down by 0.21.
 
 
