@@ -3,6 +3,8 @@
 # Predicting Movie Ratings with Low-Rank Matrices - MovieForce
 ![Hero](figures/hero.png)
 
+#### Findings
+
 Our model for the MovieForce application, "Scipy Iterative SVD", produces an RSME of 0.932 with 5 hidden factors and 5 iterations, making it the second best model of all the tested models.
 
 ## The Question 
